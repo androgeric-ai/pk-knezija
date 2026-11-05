@@ -1,0 +1,10 @@
+PK KNEZIJA - GITHUB PAGES
+
+1. Raspakiraj ZIP.
+2. U javnom GitHub repozitoriju klikni Add file > Upload files.
+3. Ucitaj index.html, matches.json i .nojekyll (skrivena datoteka moze biti nevidljiva; nije obavezna za ovu HTML stranicu).
+4. Commit changes.
+5. Settings > Pages > Build and deployment > Deploy from a branch > main > /(root) > Save.
+6. Adresa: https://TVOJE-KORISNICKO-IME.github.io/pk-knezija/
+
+NAPOMENA: Statistika/H2H rade iz matches.json, no zivi HPS liga podaci putem Netlify funkcije na GitHub Pages NE RADE. Prikazat ce poruku da trenutno nisu dostupni. Za tu funkciju treba dodatno rjesenje.
