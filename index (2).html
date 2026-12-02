@@ -1,0 +1,119 @@
+<!doctype html><html lang="hr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>This time next year we'll be millionaires!</title><style>*{box-sizing:border-box}body{margin:0;background:#0c1814;color:#e9f3ec;font:16px system-ui}main{max-width:960px;margin:auto;padding:24px}header{padding:24px 0}h1{color:#e8c66c;letter-spacing:2px;margin:0;font-size:clamp(25px,6vw,42px)}small,.muted{color:#a4b8ac}nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}button,input,select{font:inherit;border:1px solid #365448;border-radius:9px;padding:10px;background:#182e25;color:#fff}button{cursor:pointer}button.active{background:#d8b65d;color:#14231a}section,article{background:#14271f;border:1px solid #294438;border-radius:16px;padding:18px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}.metric{font-size:26px;font-weight:bold;color:#e8c66c}.balls{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.ball{display:inline-grid;place-items:center;width:37px;height:37px;border-radius:50%;background:#294438;font-weight:bold}.hit{background:#238554;color:white}.euro{border:2px solid #d8b65d}.euro.hit{background:#d8b65d;color:#15251b}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 5px;border-bottom:1px solid #294438}th{color:#a4b8ac;font-size:13px}.scroll{overflow:auto}label{display:block;margin:12px 0}input{max-width:100%}h2{margin-top:0}a{color:#e8c66c} .bar{height:7px;background:#238554;border-radius:8px}footer{color:#a4b8ac;font-size:13px;margin:20px 0}.member-active td{background:rgba(52,165,100,.13)}.member-former td{background:rgba(220,85,85,.13)}.member-active td:first-child{border-left:3px solid #459b68}.member-former td:first-child{border-left:3px solid #b76565}.member-status{display:block;font-size:11px;margin-top:3px}.member-active .member-status{color:#a1d6ad}.member-former .member-status{color:#e5a5a5}</style><main><header><h1>This time next year we'll be millionaires!</h1><p>grupa poznatih nepoznanika · 8 brojeva. Jedan san.</p><small>EST. 02.12.2025.</small></header><div id="account"></div><p id="cloudStatus" class="muted"></p><nav id="nav"></nav><div id="app"></div><footer>Izvor arhive: <a href="https://www.lotostatistika.com.hr/Eurojackpot/eurojackpot-izvlacenje-arhiva.aspx?g=2026">Loto statistika</a>. Iznosi nagrada: <a href="https://www.euro-jackpot.net/hr/rezultati-arhiva-2026">Euro-jackpot.net</a> i <a href="https://www.lotteryhive.com/lottery/eurojackpot/draw/2026-08-28">arhiva 28.8.2026.</a>. Evidencija nije službena potvrda dobitka.</footer></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const raw=`2025-12-02 14 30 34 35 40 4 6
+2025-12-05 1 4 18 22 24 6 10
+2025-12-09 2 30 32 33 37 2 9
+2025-12-12 2 25 27 37 50 2 11
+2025-12-16 12 22 28 30 31 4 11
+2025-12-19 8 9 15 35 45 2 5
+2025-12-23 24 29 35 40 41 6 7
+2025-12-26 15 21 26 29 42 4 12
+2025-12-30 10 18 20 23 27 1 6
+01-02 10 15 29 34 38 2 9
+01-06 21 23 30 33 38 8 12
+01-09 1 17 19 25 41 6 12
+01-13 2 16 27 33 47 6 12
+01-16 8 16 37 39 48 5 11
+01-20 16 26 32 37 45 2 3
+01-23 18 36 39 45 50 6 9
+01-27 13 18 19 29 32 8 9
+01-30 8 13 15 17 37 3 7
+02-03 3 20 27 37 44 1 2
+02-06 8 14 38 41 48 1 11
+02-10 12 19 34 39 47 4 5
+02-13 1 21 44 45 46 2 7
+02-17 8 23 39 40 44 6 7
+02-20 11 17 23 36 40 5 6
+02-24 4 5 26 38 48 2 9
+02-27 7 17 19 28 47 2 7
+03-03 1 9 14 35 49 2 10
+03-06 8 17 26 31 47 1 6
+03-10 2 3 17 18 28 4 10
+03-13 7 23 37 44 47 2 6
+03-17 12 13 16 17 37 4 11
+03-20 2 17 21 25 30 2 6
+03-24 9 15 23 43 48 3 5
+03-27 21 23 25 38 40 7 11
+03-31 5 15 18 20 35 7 8
+04-03 9 10 18 22 37 1 11
+04-07 2 4 16 23 27 5 8
+04-10 1 6 11 18 48 10 12
+04-14 13 22 32 46 47 6 7
+04-17 16 31 35 43 44 2 9
+04-21 31 32 36 39 47 7 8
+04-24 6 21 29 39 44 1 5
+04-28 19 20 41 43 46 5 7
+05-01 10 11 13 16 27 5 7
+05-05 1 30 33 34 43 5 10
+05-08 3 17 18 31 41 6 12
+05-12 7 15 19 28 35 3 11
+05-15 1 32 33 36 37 7 12
+05-19 10 36 37 39 47 5 6
+05-22 5 34 35 42 46 3 5
+05-26 5 11 23 33 42 10 12
+05-29 3 20 21 42 49 5 6
+06-02 2 36 38 40 46 7 8
+06-05 21 23 44 47 50 1 7
+06-09 1 14 22 39 48 8 11
+06-12 2 4 14 18 28 9 11
+06-16 9 26 29 37 42 1 7
+06-19 16 27 37 42 45 5 12
+06-23 24 27 43 48 50 4 12
+06-26 17 25 35 39 41 5 9
+06-30 12 19 34 44 50 3 8
+07-03 4 9 20 25 28 1 3
+07-07 6 16 24 41 46 2 3
+07-10 13 25 28 42 45 5 12
+07-14 5 6 17 34 36 3 11
+07-17 6 21 31 47 48 2 9
+07-21 4 8 10 17 37 5 7
+07-24 4 6 8 17 22 7 10
+07-28 11 25 40 41 45 1 5
+07-31 4 10 20 40 41 4 6
+08-04 3 17 30 35 43 1 12
+08-07 1 3 6 13 23 5 7
+08-11 4 11 12 16 30 8 9
+08-14 5 26 28 30 40 3 6
+08-18 15 22 24 34 42 4 7
+08-21 25 35 45 46 50 4 8
+08-25 4 5 7 48 50 4 5
+08-28 23 34 39 45 49 1 4
+09-01 9 14 35 43 50 3 7
+09-04 5 14 31 33 43 3 4
+09-08 14 27 34 36 47 3 4
+09-11 14 21 35 37 49 1 12
+09-15 5 6 10 27 42 1 8
+09-18 4 25 30 32 33 4 5
+09-22 17 23 33 46 47 4 5
+09-25 2 7 10 29 30 5 10
+09-29 21 30 36 43 48 1 5
+10-02 4 6 7 17 45 7 12
+10-06 7 12 19 28 50 1 6
+10-09 18 38 41 43 46 7 10
+10-13 11 17 20 22 35 4 8
+10-16 12 24 25 29 45 1 9
+10-20 5 16 32 34 38 8 9
+10-23 15 20 23 29 30 5 12
+10-27 11 33 38 42 47 11 12
+10-30 21 26 37 39 42 5 7
+11-03 2 5 12 32 43 1 3
+11-06 7 30 32 35 44 2 6
+11-10 7 15 17 40 44 5 11
+11-13 5 12 27 35 44 4 12
+11-17 1 5 7 15 19 1 11
+11-20 15 28 29 34 35 5 9
+11-24 22 32 35 36 40 3 9
+11-27 20 21 23 25 26 3 9`;
+const read=(k,d)=>d; const save=(k,v)=>{if(!admin){return;} queueSave()};
+let draws=Object.fromEntries(raw.split('\n').map(l=>{let [d,...n]=l.split(' ');return[d.length===5?'2026-'+d:d,n.map(Number)]}));Object.assign(draws,read('ej.draws',{}));draws['2026-12-01']=[18,23,25,37,39,2,10];const prizeRates={'2026-01-20':{'3+1':20.9,'2+1':9.9},'2026-03-13':{'2+1':9.5},'2026-03-24':{'2+1':9.1},'2026-06-19':{'3+0':17.8},'2026-08-28':{'3+0':17.4}};let money=read('ej.money',{}), payments=read('ej.payments',{}), funds=read('ej.funds',{});const team=d=>[['Andro',9],['Bruno',16],['Vanja',37],['Miro',45],['Slaven',d.startsWith('2026-07')?8:49],d<'2026-01-01'?['Vedran',27]:d<'2026-09-01'?['Helena',23]:['Kristina',17]];const keys=()=>Object.keys(draws).sort().reverse(), eur=x=>Number(x).toLocaleString('hr-HR',{style:'currency',currency:'EUR'}), fmt=d=>d.split('-').reverse().join('.')+'.';const tiers=new Set(['5+2','5+1','5+0','4+2','4+1','3+2','4+0','2+2','3+1','3+0','1+2','2+1']);function calc(d){let n=draws[d],t=team(d),h=t.filter(p=>n.slice(0,5).includes(p[1])).length,e=[3,6].filter(x=>n.slice(5).includes(x)).length,c={};t.forEach(p=>{let k=(h-Number(n.slice(0,5).includes(p[1])))+'+'+e;if(tiers.has(k))c[k]=(c[k]||0)+1});return {h,e,c,w:Object.values(c).reduce((a,b)=>a+b,0)}}function amount(d){let r=calc(d);if(!r.w)return 0;if(money[d]!=null)return Number(money[d]);let rates=prizeRates[d];if(!rates||Object.keys(r.c).some(k=>rates[k]==null))return null;return Object.entries(r.c).reduce((a,[k,v])=>a+Math.round(rates[k]*100)*v,0)/100}const balls=(ns,hit=[],e=false)=>ns.map(n=>`<span class="ball ${e?'euro':''} ${hit.includes(n)?'hit':''}">${n}</span>`).join('');const metric=(l,v)=>`<article><small>${l}</small><div class="metric">${v}</div></article>`;let syncStatus='Čekanje automatske provjere…', syncing=false;
+let rankSort='hits';let tab='Naslovnica', selected=keys()[0],month='2026-12';const tabs=['Naslovnica','Ljestvica','Povijest','Statistika','Uplate i fond','Unos rezultata'];function render(){nav.innerHTML=tabs.filter(t=>admin||t!=='Unos rezultata').map(t=>`<button class="${t===tab?'active':''}" onclick="tab='${t}';render()">${t}</button>`).join('');let ds=keys(),d=tab==='Naslovnica'?ds[0]:selected,n=draws[d],r=calc(d),html='';if(tab==='Naslovnica'||tab==='Detalji'){let wins=ds.filter(x=>amount(x)>0),missing=ds.filter(x=>amount(x)==null).length,record=wins.slice().sort((a,b)=>amount(b)-amount(a))[0],total=wins.reduce((a,x)=>a+Math.round(amount(x)*100),0)/100;html=`<section><small>${tab==='Naslovnica'?'Posljednje evidentirano kolo':'Povijesno kolo'} · ${fmt(d)}</small><h2>${tab==='Naslovnica'?'Rezultati zadnjeg kola':'Rezultat izvlačenja'}</h2>${tab==='Naslovnica'?`<p class="muted">${syncStatus} <button onclick="syncDraws()" ${syncing?'disabled':''}>Osvježi rezultate</button></p>`:''}<div class="balls">${balls(n.slice(0,5),team(d).map(p=>p[1]))}${balls(n.slice(5),[3,6],true)}</div><small>Naš sustav za to kolo</small><div class="balls">${balls(team(d).map(p=>p[1]).sort((a,b)=>a-b),n.slice(0,5))}${balls([3,6],n.slice(5),true)}</div><div class="grid">${metric('Pogoci',r.h+' + '+r.e)}${metric('Dobitne kombinacije',r.w+' / 6')}${metric('Dobitak',amount(d)==null?'Nije unesen':eur(amount(d)))}</div>${Object.entries(r.c).map(([k,v])=>`<p>${v} × kategorija ${k}</p>`).join('')}<h3>Pogoci članova</h3>${team(d).map(([p,b])=>`<p>${balls([b],n.slice(0,5))} ${p} ${n.slice(0,5).includes(b)?'✓':''}</p>`).join('')}</section>${tab==='Naslovnica'?`<div class="grid">${metric('Ukupno osvojeno',eur(total))}${metric('Rekordni dobitak',record?eur(amount(record))+'<br><small>'+fmt(record)+'</small>':'—')}${metric('Kola s dobitkom',ds.filter(x=>calc(x).w).length)}</div>${missing?`<p class="muted">Za ${missing} dobitnih kola iznos još nije poznat; zbroj i rekord su privremeni.</p>`:''}${record?`<section><h3>🏆 Rekord · ${fmt(record)}</h3><div class="balls">${balls(draws[record].slice(0,5),team(record).map(p=>p[1]))}${balls(draws[record].slice(5),[3,6],true)}</div><p>${Object.entries(calc(record).c).map(([k,v])=>v+' × '+k).join(' · ')}</p><p>Pogodili: ${team(record).filter(([p,b])=>draws[record].slice(0,5).includes(b)).map(([p,b])=>p+' ('+b+')').join(', ')}</p><button onclick="selected='${record}';tab='Detalji';render()">Detalji rekordnog kola</button></section>`:''}<section><h2>Financijska bilanca</h2><div class="grid">${metric('Ukupna uplata',eur(ds.length*12))}${metric('Ukupni dobitak',eur(total))}<article><small>Bilanca</small><div class="metric" style="color:${total-ds.length*12<0?'#f28b8b':total-ds.length*12>0?'#86d8a2':'#e9f3ec'}">${eur(total-ds.length*12)}</div></article></div><small>${ds.length} evidentiranih kola × 12 €. Uplata označava vrijednost odigranih sustava, uključujući novac iz fonda.${missing?' Bilanca je privremena dok se ne unesu svi dobici.':''}</small></section>`:'<button onclick="tab=\'Naslovnica\';render()">Natrag na naslovnicu</button>'}`}if(tab==='Ljestvica'){let s={};ds.slice().reverse().forEach(d=>team(d).forEach(([p,b])=>{let x=s[p]??={k:0,h:0,win:0,last:'',miss:0,max:0};x.k++;if(draws[d].slice(0,5).includes(b)){x.h++;if(amount(d)>0)x.win++;x.last=d;x.miss=0}else{x.miss++;x.max=Math.max(x.max,x.miss)}}));html=`<section><h2>Vječna ljestvica</h2><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px" role="group" aria-label="Poredak članova"><button aria-pressed="${rankSort==='hits'}" class="${rankSort==='hits'?'active':''}" onclick="rankSort='hits';render()">Po broju pogodaka ↓</button><button aria-pressed="${rankSort==='rate'}" class="${rankSort==='rate'?'active':''}" onclick="rankSort='rate';render()">Po uspješnosti (%) ↓</button><button class="${rankSort==='win'?'active':''}" aria-pressed="${rankSort==='win'}" onclick="rankSort='win';render()">Sudjelovali u dobitku ↓</button></div><p class="muted">Sudjelovanje u dobitku: jedan bod za svako kolo s poznatim pozitivnim dobitkom u kojem je izvučen broj člana, neovisno o broju dobitnih linija.</p><small>Aktivni članovi označeni su zeleno, bivši crveno. Statistika prati stvarne brojeve po razdobljima.</small><div class="scroll"><table><tr><th>Član</th><th>Broj pogodaka</th><th>Kola</th><th>Uspješnost</th><th>Sudjelovali u dobitku</th><th>Najdulji niz bez pogotka</th></tr>${Object.entries(s).sort((a,b)=>rankSort==='win'?(b[1].win-a[1].win||b[1].h-a[1].h||a[0].localeCompare(b[0],'hr')):rankSort==='rate'?(b[1].h*a[1].k-a[1].h*b[1].k || b[1].h-a[1].h || a[0].localeCompare(b[0],'hr')):(b[1].h-a[1].h || b[1].h*a[1].k-a[1].h*b[1].k || a[0].localeCompare(b[0],'hr'))).map(([p,x])=>`<tr class="${team(new Date().toISOString().slice(0,10)).some(([name])=>name===p)?'member-active':'member-former'}"><td>${p}<small class="member-status">${team(new Date().toISOString().slice(0,10)).some(([name])=>name===p)?'Aktivan član':'Bivši član'}</small></td><td>${x.h}</td><td>${x.k}</td><td>${(100*x.h/x.k).toFixed(1)} %</td><td>${x.win}</td><td>${x.max}</td></tr>`).join('')}</table></div></section>`}if(tab==='Statistika'){html=statistics(ds)}if(tab==='Povijest'){html=`<section><h2>Sva kola</h2><div class="scroll"><table><tr><th>Datum</th><th>Izvučeni brojevi</th><th>Pogoci</th><th>Dobitne linije</th><th>Dobitak</th></tr>${ds.map(d=>{let x=calc(d);return `<tr><td><button onclick="selected='${d}';tab='Detalji';render()">${fmt(d)}</button></td><td>${draws[d].slice(0,5).join(', ')} + ${draws[d].slice(5).join(', ')}</td><td>${x.h}+${x.e}</td><td>${x.w}</td><td>${amount(d)==null?'—':eur(amount(d))}</td></tr>`}).join('')}</table></div></section>`}if(tab==='Uplate i fond'){if(!/^\d{4}-\d{2}$/.test(month)||month<'2026-12')month='2026-12';let [y,m]=month.split('-').map(Number),count=0;for(let i=1;i<=new Date(y,m,0).getDate();i++)if([2,5].includes(new Date(y,m-1,i).getDay()))count++;let f=funds[month]||0, cost=count*12, each=Math.max(0,cost-f)/6;html=`<section><h2>Mjesečne uplate</h2><small>Evidencija uplata i fonda od prosinca 2026.</small><input type="month" min="2026-12" value="${month}" onchange="month=this.value;render()"><label>Fond iskorišten za mjesec (€) <input type="number" min="0" max="${cost}" step="0.01" value="${f}" onchange="funds[month]=Math.min(${cost},Math.max(0,+this.value));save('ej.funds',funds);render()"></label><div class="grid">${metric('Broj kola',count)}${metric('Trošak',eur(cost))}${metric('Po članu',eur(each))}</div>${team(month+'-01').map(([p])=>`<label><input type="checkbox" ${payments[month+p]?'checked':''} onchange="payments[month+'${p}']=this.checked;save('ej.payments',payments)"> ${p} · ${eur(each)}</label>`).join('')}<small>Fond se unosi ručno; stvarno stanje i ranije isplate nisu poznati. Zaokruživanje uplata provjeriti kod iznosa koji nisu djeljivi na šest centi.</small></section>`}if(tab==='Unos rezultata'){html=`<section><h2>Dodaj ili ispravi izvlačenje</h2><form id="entry"><label>Datum <input name="d" type="date" min="2025-12-02" required></label><label>Pet glavnih brojeva <input name="n" placeholder="1 2 3 4 5" required></label><label>Dva Euro broja <input name="e" placeholder="3 6" required></label><label>Ukupni potvrđeni dobitak (€; opcionalno) <input name="w" type="number" min="0" step="0.01"></label><button>Spremi</button></form><p id="msg"></p><small>Podaci se spremaju u zajedničku bazu. Novčani iznosi novih dobitaka unose se ručno.</small></section><section><button onclick="exportData()">Izvezi sigurnosnu kopiju JSON</button></section>`}app.innerHTML=html;if(!admin&&tab==='Uplate i fond')app.querySelectorAll('input:not([type=month])').forEach(x=>x.disabled=true);if(tab==='Unos rezultata'&&admin)entry.onsubmit=ev=>{ev.preventDefault();if(!admin)return;let f=new FormData(entry),d=f.get('d'),n=f.get('n').trim().split(/[ ,]+/).map(Number),e=f.get('e').trim().split(/[ ,]+/).map(Number);if(n.length!==5||e.length!==2||new Set(n).size!==5||new Set(e).size!==2||n.some(x=>!Number.isInteger(x)||x<1||x>50)||e.some(x=>!Number.isInteger(x)||x<1||x>12)||![2,5].includes(new Date(d+'T12:00:00').getDay())){msg.textContent='Provjeri datum i brojeve.';return}draws[d]=[...n,...e];save('ej.draws',draws);if(f.get('w')!==''){money[d]=+f.get('w');save('ej.money',money)}selected=d;msg.textContent='Spremljeno.'}}let statSort='freq';function statistics(ds){const main=Array(51).fill(0),euro=Array(13).fill(0),matrix=Array.from({length:6},()=>Array(3).fill(0));for(const d of ds){draws[d].slice(0,5).forEach(n=>main[n]++);draws[d].slice(5).forEach(n=>euro[n]++);const {h,e}=calc(d);matrix[h][e]++}const pct=n=>ds.length?(100*n/ds.length).toLocaleString('hr-HR',{minimumFractionDigits:1,maximumFractionDigits:1})+' %':'0 %';const frequency=(arr,isEuro)=>{const rows=arr.slice(1).map((count,i)=>({n:i+1,count}));if(statSort==='freq')rows.sort((a,b)=>b.count-a.count||a.n-b.n);const max=Math.max(1,...arr);return `<div class="scroll"><table><tr><th>Broj</th><th>Izvučen puta</th><th>Učestalost</th><th>Graf</th></tr>${rows.map(({n,count})=>`<tr><td>${balls([n],[],isEuro)}</td><td>${count}</td><td>${pct(count)}</td><td style="width:32%"><div class="bar" style="width:${count/max*100}%;background:${isEuro?'#d8b65d':'#459b68'}"></div></td></tr>`).join('')}</table></div>`};return `<section><h2>Statistika izvlačenja</h2><p class="muted">Od 2.12.2025. do ${fmt(ds[0])} · ${ds.length} evidentiranih kola</p><h3>Naši pogoci po sustavu 6+2</h3><p class="muted">Svako kolo računa se jednom prema ukupnom broju pogođenih glavnih i Euro brojeva. Prikazane su i kombinacije bez pogodaka.</p><div class="scroll"><table><tr><th>Glavni pogoci</th><th>+ 0 Euro</th><th>+ 1 Euro</th><th>+ 2 Euro</th><th>Ukupno</th></tr>${matrix.map((row,h)=>`<tr><th>${h}</th>${row.map((count,e)=>`<td style="${count?'background:rgba(52,165,100,'+(.06+.22*count/Math.max(1,...matrix.flat()))+')':''}"><strong>${count}</strong><br><small>${h}+${e} · ${pct(count)}</small></td>`).join('')}<td>${row.reduce((a,b)=>a+b,0)}</td></tr>`).join('')}<tr><th>Ukupno</th>${[0,1,2].map(e=>`<td>${matrix.reduce((a,row)=>a+row[e],0)}</td>`).join('')}<td>${ds.length}</td></tr></table></div></section><section><h2>Učestalost izvučenih brojeva</h2><p class="muted">Svi izvučeni brojevi, ne samo naši. Postotak označava udio kola u kojima je broj izvučen.</p><button class="${statSort==='freq'?'active':''}" onclick="statSort='freq';render()">Po učestalosti ↓</button> <button class="${statSort==='number'?'active':''}" onclick="statSort='number';render()">Po broju ↑</button><h3>Glavni brojevi (1–50)</h3>${frequency(main,false)}<h3>Euro brojevi (1–12)</h3>${frequency(euro,true)}</section>`}function exportData(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({draws,money,payments,funds},null,2)],{type:'application/json'}));a.download='eurojackpotari-backup.json';a.click();URL.revokeObjectURL(a.href)}async function syncDraws(){if(syncing)return;if(!admin){await loadCloud();return;}syncing=true;syncStatus='Provjeravam internetsku arhivu…';if(tab==='Naslovnica')render();try{const res=await fetch('https://raw.githubusercontent.com/protomultix/eurojackpot-api/main/public/api/draws.json',{cache:'no-store',signal:AbortSignal.timeout(15000)});if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();if(!Array.isArray(data.draws)||!data.draws.length)throw Error('Neispravna arhiva');let added=0,valid=0,latest='';const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Zagreb',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());for(const x of data.draws){const d=x.date,n=x.main_numbers,e=x.euro_numbers;if(typeof d!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(d)||d<'2025-12-02'||d>today||![2,5].includes(new Date(d+'T12:00:00').getDay())||!Array.isArray(n)||!Array.isArray(e)||n.length!==5||e.length!==2||new Set(n).size!==5||new Set(e).size!==2||n.some(v=>!Number.isInteger(v)||v<1||v>50)||e.some(v=>!Number.isInteger(v)||v<1||v>12))continue;valid++;if(d>latest)latest=d;if(!draws[d]){draws[d]=[...n.sort((a,b)=>a-b),...e.sort((a,b)=>a-b)];added++}}if(!valid)throw Error('Nema valjanih rezultata');if(added)save('ej.draws',draws);const expected=new Date(today+'T12:00:00Z');expected.setUTCDate(expected.getUTCDate()-1);while(![2,5].includes(expected.getUTCDay()))expected.setUTCDate(expected.getUTCDate()-1);const expectedDate=expected.toISOString().slice(0,10);syncStatus=(keys()[0]<expectedDate?'Nedostaje kolo '+fmt(expectedDate)+' – izvor kasni':latest<expectedDate?'Arhiva kasni · prikazani su noviji evidentirani rezultati':'Arhiva do '+fmt(latest)+' · '+(added?'Dodano kola: '+added:'Nema novih kola'))+' · provjereno '+new Date().toLocaleTimeString('hr-HR',{hour:'2-digit',minute:'2-digit'});}catch(err){syncStatus='Automatska provjera nije uspjela. Prikazani su spremljeni rezultati.'}finally{syncing=false;if(['Naslovnica','Statistika','Ljestvica','Povijest'].includes(tab))render()}}
+const db=window.supabase?.createClient('https://pcfltnhbqarxpstursow.supabase.co','sb_publishable_gmBTwPGCYueWW2w-zN6w4Q_6pDP9yHA');
+const adminId='89e6cf98-9347-489b-943f-94bdb2faa6d2';
+let admin=false, ready=false, pending=Promise.resolve(), writing=0;
+const status=t=>document.getElementById('cloudStatus').textContent=t;
+const snapshot=()=>JSON.parse(JSON.stringify({draws,money,payments,funds}));
+function queueSave(){if(!admin||!ready||!db)return;const data=snapshot();writing++;pending=pending.then(async()=>{const {error}=await db.from('eurojackpotari_data').upsert({id:'shared',data,updated_at:new Date().toISOString()});if(error)throw error;status('Spremljeno u zajedničku bazu.');}).catch(e=>status('Spremanje nije uspjelo: '+e.message)).finally(()=>writing--);}
+async function loadCloud(){if(!db||writing)return;const {data,error}=await db.from('eurojackpotari_data').select('data').eq('id','shared').maybeSingle();if(error){status('Baza nije dostupna: '+error.message);return;}if(data?.data){const x=data.data;Object.assign(draws,x.draws||{});const needsVerifiedDraw=!x.draws?.['2026-12-01'];money=x.money||{};payments=x.payments||{};funds=x.funds||{};ready=true;if(admin&&needsVerifiedDraw)queueSave();status('Zajednički podaci učitani.');if(tab!=='Unos rezultata')render();}else{ready=true;status('Baza još nije inicijalizirana. Administrator se treba prijaviti.');if(admin)queueSave();}}
+function accountUI(){document.getElementById('account').innerHTML=admin?'<button id="logout">Odjava administratora</button>':'<details><summary>Administratorska prijava</summary><form id="login"><label>E-mail <input type="email" name="email" required autocomplete="username"></label><label>Lozinka <input type="password" name="password" required autocomplete="current-password"></label><button>Prijava</button></form></details>';if(admin){document.getElementById('logout').onclick=async()=>{await pending;await db.auth.signOut();};}else{document.getElementById('login').onsubmit=async e=>{e.preventDefault();if(!db)return status('Prijava nije dostupna.');const f=new FormData(e.target);const {error}=await db.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});if(error)status('Prijava nije uspjela: '+error.message);};}}
+async function applySession(session){admin=session?.user?.id===adminId;if(!admin&&tab==='Unos rezultata')tab='Naslovnica';accountUI();render();await loadCloud();if(admin&&ready)syncDraws();}
+render();accountUI();if(db){db.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>applySession(session),0)});setInterval(loadCloud,60000);setInterval(()=>{if(admin&&ready)syncDraws();},300000);}else status('Supabase biblioteka nije učitana.');
+</script></html>
